@@ -1,4 +1,4 @@
-name: Build UEFI MT6765
+ name: Build UEFI MT6765
 on: [workflow_dispatch]
 
 jobs:
@@ -8,6 +8,13 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
         with:
+          submodules: recursive
+
+      - name: Checkout EDK2
+        uses: actions/checkout@v4
+        with:
+          repository: tianocore/edk2
+          path: edk2
           submodules: recursive
 
       - name: Install dependencies
@@ -21,11 +28,6 @@ jobs:
           git config --global user.name "Builder"
           chmod +x *.sh
           ./firstrun.sh || true
-          if [ ! -d "edk2" ] && [ -d "../edk2" ]; then ln -s ../edk2 edk2; fi
-          if [ ! -d "edk2" ]; then
-            REPO="tianocore/edk2.git"
-            git clone --depth 1 --recurse-submodules "https://github.com{REPO}" edk2
-          fi
           ./build.sh
 
       - name: Upload UEFI artifact
