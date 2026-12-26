@@ -28,14 +28,15 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential uuid-dev iasl git nasm python3-distutils gcc-aarch64-linux-gnu device-tree-compiler clang llvm
+          sudo apt-get install -y build-essential uuid-dev iasl git nasm python3-distutils gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi device-tree-compiler clang llvm
 
       - name: Build UEFI
         run: |
           git config --global user.email "builder@example.com"
           git config --global user.name "Builder"
           chmod +x *.sh
-          sed -i 's/-Werror/-Wno-error/g' edk2/BaseTools/Conf/tools_def.template
+          find edk2/BaseTools/Conf -type f -exec sed -i 's/-Werror/-Wno-error/g' {} +
+          find edk2 -name "*.py" -exec sed -i 's/collections\.Iterable/collections.abc.Iterable/g' {} +
           ./firstrun.sh || true
           ./build.sh
 
