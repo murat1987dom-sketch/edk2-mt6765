@@ -37,6 +37,7 @@ jobs:
           chmod +x *.sh
           find edk2/BaseTools/Conf -type f -exec sed -i 's/-Werror/-Wno-error/g' {} +
           find edk2 -name "*.py" -exec sed -i 's/collections\.Iterable/collections.abc.Iterable/g' {} +
+          make -C edk2/BaseTools -j$(nproc)
           ./firstrun.sh || true
           ./build.sh
 
