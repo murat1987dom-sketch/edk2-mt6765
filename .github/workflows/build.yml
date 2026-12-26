@@ -34,6 +34,7 @@ jobs:
           git config --global user.email "builder@example.com"
           git config --global user.name "Builder"
           chmod +x *.sh
+          sed -i 's/GCC5/GCC/g' *.sh
           ./firstrun.sh || true
           ./build.sh
 
