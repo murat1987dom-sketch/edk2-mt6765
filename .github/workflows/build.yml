@@ -22,7 +22,10 @@ jobs:
           chmod +x *.sh
           ./firstrun.sh || true
           if [ ! -d "edk2" ] && [ -d "../edk2" ]; then ln -s ../edk2 edk2; fi
-          if [ ! -d "edk2" ]; then git clone --depth 1 --recurse-submodules https://github.com edk2; fi
+          if [ ! -d "edk2" ]; then
+            REPO="tianocore/edk2.git"
+            git clone --depth 1 --recurse-submodules "https://github.com{REPO}" edk2
+          fi
           ./build.sh
 
       - name: Upload UEFI artifact
