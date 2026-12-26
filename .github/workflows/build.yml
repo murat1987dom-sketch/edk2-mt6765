@@ -18,6 +18,12 @@ jobs:
           path: edk2
           submodules: recursive
 
+      - name: Checkout EDK2 Platforms
+        uses: actions/checkout@v4
+        with:
+          repository: tianocore/edk2-platforms
+          path: edk2-platforms
+
       - name: Install dependencies
         run: |
           sudo apt-get update
